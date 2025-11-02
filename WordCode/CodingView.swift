@@ -9,12 +9,13 @@ import SwiftUI
 
 struct CodingView: View {
     
+    @EnvironmentObject var functionLibrary: FunctionLibrary
+    
     @State var textEditorText: String = ""
     @State var wordIsCoded: Bool = false
     @State var showAlert: Bool = false
     @State var alertTitle: String = ""
-    let normLetters = "aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqGrRsStTuUvVwWxXyYzZ"
-    let codedLetters = "zZaAyYxXwWvVuUtTsSrRqQpPoOnNmMlLkKjJiIhHgGfFeEdDcCbBaA"
+    
     
     var body: some View {
         ZStack{
@@ -25,12 +26,13 @@ struct CodingView: View {
             VStack(spacing: 30) {
                 TextEditor(text: $textEditorText)
                     .frame(width: 300,height: 200)
-                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
                     .shadow(color: .gray.opacity(0.5), radius: 10, x: 5, y: 5)
                 HStack(spacing: 30) {
                     Button {
                         if !wordIsCoded {
-                            textEditorText = codeWord2(wordToCode: textEditorText)
+                            textEditorText = functionLibrary.codeWord2(wordToCode: textEditorText)
+                            wordIsCoded.toggle()
                         } else {
                             showAlert.toggle()
                             alertTitle = "Word is coded!"
@@ -48,7 +50,8 @@ struct CodingView: View {
                     
                     Button {
                         if wordIsCoded {
-                            textEditorText = deCodeWord2(wordToDeCode: textEditorText)
+                            textEditorText = functionLibrary.deCodeWord2(wordToDeCode: textEditorText)
+                            wordIsCoded.toggle()
                         }else{
                             showAlert.toggle()
                             alertTitle = "Word is decoded!"
@@ -69,55 +72,55 @@ struct CodingView: View {
         }
         .ignoresSafeArea(.all)
         .alert(isPresented: $showAlert) {
-          getAlert()
+            functionLibrary.getAlert(alertTitle: alertTitle)
         }
        
     }
     
     
-    
-    func codeWord2(wordToCode: String) -> String {
-        
-        var codedWord2 = ""
-        
-        for letter in wordToCode {
-            let indexNorm = normLetters.firstIndex(of: letter)
-            if indexNorm != nil {
-                let codedLetter = codedLetters[indexNorm!]
-                codedWord2.append(codedLetter)
-            } else {
-                codedWord2.append(letter)
-            }
-        }
-        wordIsCoded.toggle()
-        return codedWord2
-    }
-    
-
-    
-    
-    func deCodeWord2(wordToDeCode: String) -> String {
-        
-        var normWord2 = ""
-        
-        for letter in wordToDeCode {
-            let indexCoded = codedLetters.firstIndex(of: letter)
-            if indexCoded != nil {
-                let normLetter = normLetters[indexCoded!]
-                normWord2.append(normLetter)
-            } else {
-                normWord2.append(letter)
-            }
-        }
-        wordIsCoded.toggle()
-        return normWord2
-    }
-    
-    
-    
-    func getAlert() -> Alert {
-        return Alert(title: Text(alertTitle))
-    }
+//    
+//    func codeWord2(wordToCode: String) -> String {
+//        
+//        var codedWord2 = ""
+//        
+//        for letter in wordToCode {
+//            let indexNorm = normLetters.firstIndex(of: letter)
+//            if indexNorm != nil {
+//                let codedLetter = codedLetters[indexNorm!]
+//                codedWord2.append(codedLetter)
+//            } else {
+//                codedWord2.append(letter)
+//            }
+//        }
+//        wordIsCoded.toggle()
+//        return codedWord2
+//    }
+//    
+//
+//    
+//    
+//    func deCodeWord2(wordToDeCode: String) -> String {
+//        
+//        var normWord2 = ""
+//        
+//        for letter in wordToDeCode {
+//            let indexCoded = codedLetters.firstIndex(of: letter)
+//            if indexCoded != nil {
+//                let normLetter = normLetters[indexCoded!]
+//                normWord2.append(normLetter)
+//            } else {
+//                normWord2.append(letter)
+//            }
+//        }
+//        wordIsCoded.toggle()
+//        return normWord2
+//    }
+//    
+//    
+//    
+//    func getAlert() -> Alert {
+//        return Alert(title: Text(alertTitle))
+//    }
     
     
     //    func deCodeWord() {
@@ -165,4 +168,6 @@ struct CodingView: View {
 
 #Preview {
     CodingView()
+        .environmentObject(FunctionLibrary())
 }
+
