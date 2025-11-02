@@ -11,7 +11,8 @@ struct CodingView: View {
     
     @State var textEditorText: String = ""
     @State var wordIsCoded: Bool = false
-    
+    @State var showAlert: Bool = false
+    @State var alertTitle: String = ""
     
     var body: some View {
         ZStack{
@@ -26,37 +27,49 @@ struct CodingView: View {
                     .shadow(color: .gray.opacity(0.5), radius: 10, x: 5, y: 5)
                 HStack(spacing: 30) {
                     Button {
-                        codeWord()
+                        if !wordIsCoded {
+                            codeWord()
+                        } else {
+                            showAlert.toggle()
+                        }
                     } label: {
                         Text("Code".uppercased())
                             .font(.title)
                             .fontWeight(.bold)
                             .foregroundStyle(Color(#colorLiteral(red: 0.9607843161, green: 0.7058823705, blue: 0.200000003, alpha: 1)))
                             .padding(10)
-                            .background(.white)
+                            .background(wordIsCoded ? .red : .white)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                             .shadow(color: .gray.opacity(0.5), radius: 10, x: 5, y: 5)
                     }
                     
                     Button {
-                        deCodeWord()
+                        if wordIsCoded {
+                            deCodeWord()
+                        }else{
+                            showAlert.toggle()
+                        }
+                        
                     } label: {
                         Text("Decode".uppercased())
                             .font(.title)
                             .fontWeight(.bold)
                             .foregroundStyle(Color(#colorLiteral(red: 0.3411764801, green: 0.6235294342, blue: 0.1686274558, alpha: 1)))
                             .padding(10)
-                            .background(.white)
+                            .background(wordIsCoded ? .white : .red)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                             .shadow(color: .gray.opacity(0.5), radius: 10, x: 5, y: 5)
                     }
                 }
+                
             }
         }
         .ignoresSafeArea(.all)
+        .alert(isPresented: $showAlert) {
+          getAlert()
+        }
        
     }
-    
     
     func codeWord() {
         let inputWord = textEditorText
@@ -97,6 +110,17 @@ struct CodingView: View {
             
         textEditorText = normWord
         wordIsCoded.toggle()
+    }
+    
+    func getAlert() -> Alert {
+        
+        if wordIsCoded {
+            alertTitle = "Word is coded!"
+        } else {
+            alertTitle = "Word is decoded!"
+        }
+        
+        return Alert(title: Text(alertTitle))
     }
 }
 
