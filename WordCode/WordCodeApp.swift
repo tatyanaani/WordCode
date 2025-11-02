@@ -11,7 +11,7 @@ import SwiftUI
 struct WordCodeApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            CodingView()
         }
     }
 }

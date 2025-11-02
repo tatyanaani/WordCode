@@ -13,6 +13,8 @@ struct CodingView: View {
     @State var wordIsCoded: Bool = false
     @State var showAlert: Bool = false
     @State var alertTitle: String = ""
+    let normLetters = "aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqGrRsStTuUvVwWxXyYzZ"
+    let codedLetters = "zZaAyYxXwWvVuUtTsSrRqQpPoOnNmMlLkKjJiIhHgGfFeEdDcCbBaA"
     
     var body: some View {
         ZStack{
@@ -28,9 +30,10 @@ struct CodingView: View {
                 HStack(spacing: 30) {
                     Button {
                         if !wordIsCoded {
-                            codeWord()
+                            textEditorText = codeWord2(wordToCode: textEditorText)
                         } else {
                             showAlert.toggle()
+                            alertTitle = "Word is coded!"
                         }
                     } label: {
                         Text("Code".uppercased())
@@ -45,9 +48,10 @@ struct CodingView: View {
                     
                     Button {
                         if wordIsCoded {
-                            deCodeWord()
+                            textEditorText = deCodeWord2(wordToDeCode: textEditorText)
                         }else{
                             showAlert.toggle()
+                            alertTitle = "Word is decoded!"
                         }
                         
                     } label: {
@@ -61,7 +65,6 @@ struct CodingView: View {
                             .shadow(color: .gray.opacity(0.5), radius: 10, x: 5, y: 5)
                     }
                 }
-                
             }
         }
         .ignoresSafeArea(.all)
@@ -71,57 +74,93 @@ struct CodingView: View {
        
     }
     
-    func codeWord() {
-        let inputWord = textEditorText
-        let normLetters = "aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqGrRsStTuUvVwWxXyYzZ"
-        let codedLetters = "zZaAyYxXwWvVuUtTsSrRqQpPoOnNmMlLkKjJiIhHgGfFeEdDcCbBaA"
-        var codedWord = ""
+    
+    
+    func codeWord2(wordToCode: String) -> String {
         
-        for letter in inputWord {
+        var codedWord2 = ""
+        
+        for letter in wordToCode {
             let indexNorm = normLetters.firstIndex(of: letter)
             if indexNorm != nil {
                 let codedLetter = codedLetters[indexNorm!]
-                codedWord.append(codedLetter)
+                codedWord2.append(codedLetter)
             } else {
-                codedWord.append(letter)
+                codedWord2.append(letter)
             }
         }
-            
-        textEditorText = codedWord
         wordIsCoded.toggle()
-        
+        return codedWord2
     }
     
-    func deCodeWord() {
-        let inputWord = textEditorText
-        let normLetters = "aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqGrRsStTuUvVwWxXyYzZ"
-        let codedLetters = "zZaAyYxXwWvVuUtTsSrRqQpPoOnNmMlLkKjJiIhHgGfFeEdDcCbBaA"
-        var normWord = ""
+
+    
+    
+    func deCodeWord2(wordToDeCode: String) -> String {
         
-        for letter in inputWord {
+        var normWord2 = ""
+        
+        for letter in wordToDeCode {
             let indexCoded = codedLetters.firstIndex(of: letter)
             if indexCoded != nil {
                 let normLetter = normLetters[indexCoded!]
-                normWord.append(normLetter)
+                normWord2.append(normLetter)
             } else {
-                normWord.append(letter)
+                normWord2.append(letter)
             }
         }
-            
-        textEditorText = normWord
         wordIsCoded.toggle()
+        return normWord2
     }
     
+    
+    
     func getAlert() -> Alert {
-        
-        if wordIsCoded {
-            alertTitle = "Word is coded!"
-        } else {
-            alertTitle = "Word is decoded!"
-        }
-        
         return Alert(title: Text(alertTitle))
     }
+    
+    
+    //    func deCodeWord() {
+    //        let inputWord = textEditorText
+    //        let normLetters = "aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqGrRsStTuUvVwWxXyYzZ"
+    //        let codedLetters = "zZaAyYxXwWvVuUtTsSrRqQpPoOnNmMlLkKjJiIhHgGfFeEdDcCbBaA"
+    //        var normWord = ""
+    //
+    //        for letter in inputWord {
+    //            let indexCoded = codedLetters.firstIndex(of: letter)
+    //            if indexCoded != nil {
+    //                let normLetter = normLetters[indexCoded!]
+    //                normWord.append(normLetter)
+    //            } else {
+    //                normWord.append(letter)
+    //            }
+    //        }
+    //
+    //        textEditorText = normWord
+    //        wordIsCoded.toggle()
+    //    }
+    
+    
+//    func codeWord() {
+//        let inputWord = textEditorText
+//        let normLetters = "aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqGrRsStTuUvVwWxXyYzZ"
+//        let codedLetters = "zZaAyYxXwWvVuUtTsSrRqQpPoOnNmMlLkKjJiIhHgGfFeEdDcCbBaA"
+//        var codedWord = ""
+//
+//        for letter in inputWord {
+//            let indexNorm = normLetters.firstIndex(of: letter)
+//            if indexNorm != nil {
+//                let codedLetter = codedLetters[indexNorm!]
+//                codedWord.append(codedLetter)
+//            } else {
+//                codedWord.append(letter)
+//            }
+//        }
+//
+//        textEditorText = codedWord
+//        wordIsCoded.toggle()
+//
+//    }
 }
 
 #Preview {
